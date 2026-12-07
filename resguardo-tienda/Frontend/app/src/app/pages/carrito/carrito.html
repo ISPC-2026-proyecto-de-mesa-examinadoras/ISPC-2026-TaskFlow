@@ -1,0 +1,39 @@
+<main class="container py-4">
+  <h1 class="h3">Carrito</h1>
+  <p class="text-secondary">La compra es una simulación: no hay pago. El stock sí se descuenta en la base.</p>
+
+  @if (error) {
+    <p class="alert alert-warning">{{ error }}</p>
+  }
+
+  @if (carrito.cantidad() === 0) {
+    <p class="text-secondary">Todavía no agregaste productos.</p>
+    <a class="btn btn-tienda" routerLink="/productos">Ir al catálogo</a>
+  } @else {
+    <ul class="list-group shadow-sm mb-3">
+      @for (item of carrito.items(); track item.producto.id) {
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ item.producto.nombre }} x {{ item.cantidad }}</span>
+          <span>
+            {{ item.cantidad * item.producto.precio | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}
+            <button class="btn btn-sm btn-outline-danger ms-3" type="button" (click)="quitar(item.producto.id)">
+              Quitar
+            </button>
+          </span>
+        </li>
+      }
+    </ul>
+    <p class="fs-5">Total: {{ carrito.total() | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</p>
+    @if (auth.usuario(); as usuario) {
+      <div class="card border-0 shadow-sm p-3 mt-3">
+        <p class="mb-3">La compra queda a nombre de <strong>{{ usuario.nombre }}</strong>.</p>
+        <button class="btn btn-tienda" type="button" (click)="comprar()">Comprar</button>
+      </div>
+    } @else {
+      <div class="card border-0 shadow-sm p-3 mt-3">
+        <p class="mb-3">Para comprar tenés que ser un usuario. Entrá con tu cuenta y volvé al carrito.</p>
+        <a class="btn btn-tienda" routerLink="/login">Iniciar sesión</a>
+      </div>
+    }
+  }
+</main>

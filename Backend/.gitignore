@@ -1,0 +1,5 @@
+mi_app/
+__pycache__/
+*.pyc
+.env
+db.sqlite3

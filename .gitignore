@@ -1,0 +1,7 @@
+Backend/mi_app/
+Backend/.env
+__pycache__/
+*.pyc
+Frontend/app/node_modules/
+Frontend/app/dist/
+Frontend/app/.angular/

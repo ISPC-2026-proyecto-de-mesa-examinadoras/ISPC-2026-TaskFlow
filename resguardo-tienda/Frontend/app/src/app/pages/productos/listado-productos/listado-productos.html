@@ -1,0 +1,84 @@
+<main class="container py-4">
+  <h1 class="h3">Productos</h1>
+  <p class="text-secondary">Catálogo de la tienda.</p>
+  @if (error) {
+    <p class="alert alert-warning">{{ error }}</p>
+  }
+
+  <div class="row g-3 mb-4">
+    @for (producto of productos; track producto.id) {
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm">
+          <img class="card-img-top producto-foto" [src]="producto.imagen" [alt]="producto.nombre" />
+          <div class="card-body d-flex flex-column">
+            <p class="text-secondary small mb-1">{{ producto.categoria }}</p>
+            <h2 class="h5">{{ producto.nombre }}</h2>
+            <p>{{ producto.descripcion }}</p>
+            <p class="fw-bold mb-1">{{ producto.precio | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</p>
+            <p class="small text-secondary">Stock: {{ producto.stock }}</p>
+            <div class="mt-auto d-flex gap-2">
+              <a class="btn btn-outline-dark" [routerLink]="['/producto', producto.id]">Detalle</a>
+              <button class="btn btn-tienda" type="button" (click)="agregar(producto)" [disabled]="producto.stock < 1">
+                Agregar
+              </button>
+              <button class="btn btn-outline-danger" type="button" (click)="borrar(producto)">Eliminar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (auth.usuario()) {
+  <form (ngSubmit)="crear()" class="card border-0 shadow-sm p-3">
+    <h2 class="h5">Nuevo producto</h2>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" class="form-control" [(ngModel)]="nombre" required maxlength="100" />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="categoria">Categoría</label>
+        <input id="categoria" name="categoria" class="form-control" [(ngModel)]="categoria" />
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="descripcion">Descripción</label>
+      <textarea id="descripcion" name="descripcion" class="form-control" rows="2" [(ngModel)]="descripcion"></textarea>
+    </div>
+    <p class="form-label mb-2">Imagen</p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      @for (opcion of imagenes; track opcion.numero) {
+        <button
+          class="imagen-opcion"
+          type="button"
+          [class.activa]="imagen === opcion.ruta"
+          (click)="elegirImagen(opcion.ruta)"
+        >
+          <img [src]="opcion.ruta" [alt]="opcion.nombre" />
+          <span>{{ opcion.numero }}. {{ opcion.nombre }}</span>
+        </button>
+      }
+    </div>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="precio">Precio</label>
+        <input id="precio" name="precio" type="number" min="0" class="form-control" [(ngModel)]="precio" required />
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label" for="stock">Stock</label>
+        <input id="stock" name="stock" type="number" min="0" class="form-control" [(ngModel)]="stock" required />
+      </div>
+    </div>
+    <button class="btn btn-tienda" type="submit" [disabled]="!nombre.trim() || precio === null || stock === null">
+      Crear producto
+    </button>
+  </form>
+  } @else {
+    <div class="card border-0 shadow-sm p-3">
+      <h2 class="h5">Nuevo producto</h2>
+      <p class="mb-3">Para cargar un producto tenés que iniciar sesión.</p>
+      <a class="btn btn-tienda" routerLink="/login">Iniciar sesión</a>
+    </div>
+  }
+</main>

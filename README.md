@@ -62,6 +62,8 @@ python manage.py runserver
 
 La migración crea la tabla tareas_tarea y carga tres tareas de ejemplo.
 
+Además, las migraciones crean la tabla de perfiles (`tienda_perfil`) si no existe y cargan las cuentas de prueba (kevin, ana, lucas y maria) con su perfil. Si alguna de esas cuentas ya existe, no se le cambia la contraseña.
+
 9. Endpoints de prueba:
 
 - http://127.0.0.1:8000/api/tareas/

@@ -1,0 +1,30 @@
+<main class="container py-4">
+  @if (auth.usuario()?.rol === 1) {
+    <h1 class="h3">Panel</h1>
+    <p class="text-secondary">
+      Estás como administrador (rol 1). Desde acá entrás directo a cada CRUD.
+    </p>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <a class="card h-100 border-0 shadow-sm text-decoration-none text-dark" routerLink="/usuarios">
+          <div class="card-body">
+            <h2 class="h5">Usuarios</h2>
+            <p class="mb-0 text-secondary">Cuentas, rol 1 o rol 2, y sus datos.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6">
+        <a class="card h-100 border-0 shadow-sm text-decoration-none text-dark" routerLink="/tareas">
+          <div class="card-body">
+            <h2 class="h5">Tareas</h2>
+            <p class="mb-0 text-secondary">La lista guardada del administrador.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  } @else {
+    <h1 class="h3">Panel</h1>
+    <p>Esta entrada es solo del administrador, el rol 1.</p>
+    <a class="btn btn-tienda" routerLink="/login">Iniciar sesión</a>
+  }
+</main>

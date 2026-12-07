@@ -1,0 +1,74 @@
+<main class="container py-4">
+  @if (auth.usuario()?.rol === 1) {
+    <h1 class="h3">Usuarios</h1>
+    <p class="text-secondary">
+      Rol 1 es administrador y rol 2 es usuario normal. Cada uno ve su lista de tareas.
+    </p>
+
+    @if (error) {
+      <p class="alert alert-warning">{{ error }}</p>
+    }
+
+    <ul class="list-group shadow-sm mb-4">
+      @for (cuenta of usuarios; track cuenta.id) {
+        <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+          <span>
+            <strong>{{ cuenta.usuario }}</strong>
+            <span class="text-secondary">
+              — {{ cuenta.nombre }} — rol {{ cuenta.rol }}
+              {{ cuenta.rol === 1 ? '(administrador)' : '(usuario)' }}
+            </span>
+          </span>
+          <span class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-dark" type="button" (click)="editar(cuenta)">Modificar</button>
+            <button class="btn btn-sm btn-outline-danger" type="button" (click)="borrar(cuenta)">Borrar</button>
+          </span>
+        </li>
+      }
+    </ul>
+
+    <form (ngSubmit)="guardar()" class="card border-0 shadow-sm p-3">
+      <h2 class="h5">{{ editandoId === null ? 'Nueva cuenta' : 'Modificar cuenta' }}</h2>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="usuario">Usuario</label>
+          <input id="usuario" name="usuario" class="form-control" [(ngModel)]="usuario" required />
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" class="form-control" [(ngModel)]="nombre" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input id="email" name="email" type="email" class="form-control" [(ngModel)]="email" />
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="contrasena">Contraseña</label>
+          <input id="contrasena" name="contrasena" type="password" class="form-control" [(ngModel)]="contrasena" />
+          @if (editandoId !== null) {
+            <p class="form-text">Dejala vacía si no querés cambiarla.</p>
+          }
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label" for="rol">Rol</label>
+          <select id="rol" name="rol" class="form-select" [(ngModel)]="rol">
+            <option [ngValue]="1">1 — Administrador</option>
+            <option [ngValue]="2">2 — Usuario</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-tienda me-2" type="submit" [disabled]="!usuario.trim() || (editandoId === null && !contrasena)">
+        {{ editandoId === null ? 'Crear cuenta' : 'Guardar' }}
+      </button>
+      @if (editandoId !== null) {
+        <button class="btn btn-outline-secondary" type="button" (click)="cancelar()">Cancelar</button>
+      }
+    </form>
+  } @else {
+    <h1 class="h3">Usuarios</h1>
+    <p>Las cuentas las administra el rol 1. Entrá con la cuenta de Kevin y usá el botón Panel.</p>
+    <a class="btn btn-tienda" routerLink="/login">Iniciar sesión</a>
+  }
+</main>
