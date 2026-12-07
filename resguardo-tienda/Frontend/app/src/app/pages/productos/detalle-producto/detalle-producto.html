@@ -1,0 +1,70 @@
+<main class="container py-4">
+  <a class="volver" routerLink="/productos">Volver al catálogo</a>
+
+  @if (error) {
+    <p class="alert alert-warning mt-3">{{ error }}</p>
+  }
+
+  @if (producto) {
+    <div class="card border-0 shadow-sm mt-3 overflow-hidden">
+      <div class="row g-0">
+        <div class="col-md-5">
+          <img class="detalle-foto" [src]="producto.imagen" [alt]="producto.nombre" />
+        </div>
+        <div class="col-md-7">
+          <div class="card-body p-4">
+            <p class="text-secondary small mb-1">{{ producto.categoria }}</p>
+            <h1 class="h3">{{ producto.nombre }}</h1>
+            <p>{{ producto.descripcion }}</p>
+            <p class="fs-4 fw-bold">{{ producto.precio | currency: 'ARS' : 'symbol-narrow' : '1.0-0' }}</p>
+            <p class="text-secondary">Stock: {{ producto.stock }}</p>
+            <button class="btn btn-tienda me-2" type="button" (click)="agregar()" [disabled]="producto.stock < 1">
+              Agregar al carrito
+            </button>
+            <button class="btn btn-outline-dark me-2" type="button" (click)="empezarEdicion()">Modificar</button>
+            <button class="btn btn-outline-danger" type="button" (click)="borrar()">Borrar</button>
+
+            @if (editando) {
+              <form class="mt-4" (ngSubmit)="guardar()">
+                <div class="mb-2">
+                  <label class="form-label" for="nombre">Nombre</label>
+                  <input id="nombre" name="nombre" class="form-control" [(ngModel)]="producto.nombre" required />
+                </div>
+                <div class="mb-2">
+                  <label class="form-label" for="descripcion">Descripción</label>
+                  <textarea id="descripcion" name="descripcion" class="form-control" rows="2" [(ngModel)]="producto.descripcion"></textarea>
+                </div>
+                <p class="form-label mb-2">Imagen</p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  @for (opcion of imagenes; track opcion.numero) {
+                    <button
+                      class="imagen-opcion"
+                      type="button"
+                      [class.activa]="producto.imagen === opcion.ruta"
+                      (click)="elegirImagen(opcion.ruta)"
+                    >
+                      <img [src]="opcion.ruta" [alt]="opcion.nombre" />
+                      <span>{{ opcion.numero }}. {{ opcion.nombre }}</span>
+                    </button>
+                  }
+                </div>
+                <div class="row">
+                  <div class="col-md-6 mb-2">
+                    <label class="form-label" for="precio">Precio</label>
+                    <input id="precio" name="precio" type="number" class="form-control" [(ngModel)]="producto.precio" required />
+                  </div>
+                  <div class="col-md-6 mb-2">
+                    <label class="form-label" for="stock">Stock</label>
+                    <input id="stock" name="stock" type="number" class="form-control" [(ngModel)]="producto.stock" required />
+                  </div>
+                </div>
+                <button class="btn btn-tienda me-2" type="submit">Guardar en la base</button>
+                <button class="btn btn-outline-secondary" type="button" (click)="cancelar()">Cancelar</button>
+              </form>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</main>

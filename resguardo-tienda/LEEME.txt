@@ -1,0 +1,10 @@
+La tienda quedó apartada de la página de tareas.
+
+Para volver a usarla hay que copiar otra vez:
+
+- resguardo-tienda/Backend/tienda  ->  Backend/tienda
+- resguardo-tienda/Frontend/app/src/app/pages/productos, carrito y compra  ->  las mismas carpetas del frontend
+- producto.service.ts, carrito.service.ts e imagenes.ts  ->  Frontend/app/src/app/
+- las fotos de public/image, si faltara alguna
+
+Después, en Backend/config/settings.py agregar 'tienda' a INSTALLED_APPS y en Backend/config/urls.py volver a incluir tienda.urls. En el menú hay que reponer Productos y Carrito.
