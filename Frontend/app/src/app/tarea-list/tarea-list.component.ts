@@ -2,10 +2,12 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TareaService } from '../tarea.service';
+import { AuthService } from '../auth.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-tarea-list',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './tarea-list.component.html',
   styleUrl: './tarea-list.component.css',
 })
@@ -22,11 +24,14 @@ export class TareaListComponent implements OnInit {
 
   constructor(
     private tareaService: TareaService,
+    public auth: AuthService,
     private cd: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
-    this.cargarTareas();
+    if (this.auth.usuario()) {
+      this.cargarTareas();
+    }
   }
 
   cargarTareas(): void {

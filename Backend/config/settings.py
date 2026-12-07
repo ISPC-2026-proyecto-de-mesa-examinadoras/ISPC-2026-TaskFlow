@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from corsheaders.defaults import default_headers
 from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -76,6 +77,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Permite que Angular mande el encabezado X-Usuario-Id con el id del usuario logueado.
+CORS_ALLOW_HEADERS = list(default_headers) + ['x-usuario-id']
 
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:4200',
